@@ -1,6 +1,7 @@
 name: Security audit
+
 on:
-  # Runs the audit on every push that update dependencies.
+  # Runs the audit on every push that updates dependencies.
   push:
     paths:
       - '**/Cargo.toml'
@@ -9,22 +10,26 @@ on:
     paths:
       - '**/Cargo.toml'
       - '**/Cargo.lock'
-  # Also runs periodically at midnight of each day, to catch new advisories.
+  # Also runs periodically at midnight of each day to catch new advisories.
   schedule:
     - cron: '0 0 * * *'
+
+permissions:
+  contents: read
+
 jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Install Rust
-        uses: actions-rs/toolchain@v1
+        uses: actions-rs/toolchain@16499b5e05bf2e26879000db0c1d13f7e13fa3af
         with:
           toolchain: stable
           profile: minimal
           override: true
-      - uses: Swatinem/rust-cache@v2
-      - uses: actions-rs/audit-check@v1
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
+      - uses: actions-rs/audit-check@35b7b53b1e25b55642157ac01b4adceb5b9ebef3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}

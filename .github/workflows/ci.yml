@@ -1,12 +1,17 @@
 name: CI
 on: [pull_request, push]
+
+permissions:
+  contents: read
+
 jobs:
+
   check:
     name: Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Install Rust
         run: rustup update stable
       - name: Check compilation errors
@@ -17,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Install rustfmt
         run: rustup update nightly && rustup component add rustfmt --toolchain nightly
       - name: Check formatting errors
@@ -28,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Install Clippy
         run: rustup update stable && rustup component add clippy
       - name: Check lint errors
@@ -38,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Install Rust toolchain
         run: rustup update stable
       - name: Check documentation errors
@@ -51,13 +56,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Install Rust toolchain
         run: rustup update stable
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@cargo-llvm-cov
+        uses: taiki-e/install-action@419f0f955ea0cf384c06ae25b10b8d3bcba087da
       - name: Install rust-covfix
-        uses: actions-rs/install@v0.1
+        uses: actions-rs/install@9da1d2adcfe5e7c16992e8242ca33a56b6d9b101
         with:
           crate: rust-covfix
           version: 0.2.1
@@ -67,7 +72,7 @@ jobs:
           cargo llvm-cov --features std,geo,serde,typed_floats --workspace --lcov --output-path lcov.info;
           rust-covfix -o lcov-fixed.info lcov.info
       - name: Upload to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./lcov-fixed.info
@@ -78,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Install Rust toolchain
         run: rustup update stable
       - run: cargo publish --dry-run
@@ -88,7 +93,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Install Rust toolchain
         run: rustup update stable && rustup target add thumbv7em-none-eabihf
       - run: cargo build --target=thumbv7em-none-eabihf --no-default-features
